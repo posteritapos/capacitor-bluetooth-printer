@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+    ══════════════════════════════════════════════════════════════════════════
+    Bluetooth Permissions — Platform Split
+    ══════════════════════════════════════════════════════════════════════════
+
+    Android ≥ 12 (API 31+) — new granular runtime permissions:
+      BLUETOOTH_SCAN    — required to start/stop discovery (ACTION_FOUND etc.)
+      BLUETOOTH_CONNECT — required to connect sockets, read device.name / type,
+                          and enumerate bondedDevices.
+
+      android:usesPermissionFlags="neverForLocation" on BLUETOOTH_SCAN tells
+      the OS that we are not using scan results to derive the user's location,
+      which allows the app to request the permission without also requesting
+      ACCESS_FINE_LOCATION.  ESC/POS printer pairing is purely functional; we
+      do not need or access location from scan results.
+
+    Android 6–11 (API 23–30) — classic permissions:
+      BLUETOOTH       — required to initiate connections and read device info.
+      BLUETOOTH_ADMIN — required to start/stop discovery and make the adapter
+                        discoverable.
+      android:maxSdkVersion="30" ensures these are ignored on API 31+.
+    ══════════════════════════════════════════════════════════════════════════
+    -->
+
+    <!-- ── Classic Bluetooth permissions (Android 6–11 only) ─────────────── -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+
+    <!-- ── Granular Bluetooth permissions (Android 12+) ──────────────────── -->
+    <!--
+        BLUETOOTH_SCAN: lets the plugin start and receive discovery results.
+        neverForLocation: we do not use scan results for location purposes.
+    -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+
+    <!--
+        BLUETOOTH_CONNECT: required for:
+          • BluetoothSocket.connect()
+          • BluetoothAdapter.bondedDevices
+          • BluetoothDevice.name / BluetoothDevice.type
+    -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!--
+    ══════════════════════════════════════════════════════════════════════════
+    Location Permissions — required for BT discovery on Android < 12
+    ══════════════════════════════════════════════════════════════════════════
+    On Android 6–11, Bluetooth classic discovery (ACTION_FOUND) requires
+    ACCESS_FINE_LOCATION because discovered device names/addresses could be
+    used to infer location.  On Android 12+ this constraint is lifted when
+    neverForLocation is declared.
+    ══════════════════════════════════════════════════════════════════════════
+    -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!--
+    ══════════════════════════════════════════════════════════════════════════
+    Feature declaration
+    ══════════════════════════════════════════════════════════════════════════
+    Declares that this plugin requires Classic Bluetooth hardware.
+    android:required="false" means the app can still be installed on devices
+    without Bluetooth; the plugin will surface BLUETOOTH_UNAVAILABLE at runtime.
+    ══════════════════════════════════════════════════════════════════════════
+    -->
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+
+</manifest>

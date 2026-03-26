@@ -1,0 +1,68 @@
+{
+  "name": "@posterita/capacitor-bluetooth-printer",
+  "version": "1.0.0",
+  "description": "Capacitor plugin for Android Bluetooth ESC/POS thermal printers via RFCOMM/SPP",
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "unpkg": "dist/plugin.js",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/plugin.cjs.js",
+      "types": "./dist/esm/index.d.ts"
+    }
+  },
+  "files": [
+    "android/src/main/",
+    "android/build.gradle",
+    "dist/",
+    "src/"
+  ],
+  "author": "Posterita Ltd",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/posterita/capacitor-bluetooth-printer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/posterita/capacitor-bluetooth-printer/issues"
+  },
+  "keywords": [
+    "capacitor",
+    "plugin",
+    "android",
+    "bluetooth",
+    "escpos",
+    "esc/pos",
+    "thermal",
+    "printer",
+    "rfcomm",
+    "spp",
+    "pos"
+  ],
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
+  },
+  "scripts": {
+    "build": "npm run clean && tsc && rollup -c rollup.config.mjs",
+    "clean": "rimraf ./dist",
+    "docgen": "docgen --api BluetoothPrinterPlugin --output-readme README.md --output-json dist/docs.json",
+    "lint": "eslint . --ext ts",
+    "prepublishOnly": "npm run build",
+    "verify:android": "cd android && ./gradlew clean build test --stacktrace && cd .."
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=5.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/docgen": "^0.2.2",
+    "@rollup/plugin-node-resolve": "^15.0.0",
+    "rimraf": "^5.0.0",
+    "rollup": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

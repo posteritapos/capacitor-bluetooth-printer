@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.js.map
+android/.gradle/
+android/build/
+android/.idea/
+android/app/build/
+android/local.properties
+.DS_Store
+.env
